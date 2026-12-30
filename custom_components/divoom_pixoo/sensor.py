@@ -1,6 +1,7 @@
 import asyncio
 import base64
 import logging
+import math
 from asyncio import Task
 from datetime import timedelta
 from io import BytesIO
@@ -138,9 +139,11 @@ class Pixoo64(Entity):
 
             if is_enabled:
                 try:
-                    duration = int(Template(str(self.page.get('duration', self._scan_interval.total_seconds())), self.hass).async_render())
-                except TemplateError as e:
-                    _LOGGER.error("Template render error: %s", e)
+                    duration = float(Template(str(self.page.get('duration', self._scan_interval.total_seconds())), self.hass).async_render())
+                    if not math.isfinite(duration) or duration <= 0:
+                        raise ValueError("Page duration must be a positive finite number")
+                except (TemplateError, TypeError, ValueError) as e:
+                    _LOGGER.warning("Invalid page duration; using scan interval: %s", e)
                     duration = self._scan_interval.total_seconds()
 
                 await self.async_schedule_next_page(duration)
