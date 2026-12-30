@@ -48,6 +48,12 @@ Use only one installation source for the `divoom_pixoo` domain. Do not install b
 - Publish versioned GitHub releases with release notes and rollback guidance; retain upstream attribution and the licence.
 - Keep household-specific configurations, IP addresses, credentials and private sensor data out of this public repository.
 
+## Graphical page editor (development preview for 1.25.0-beta.2)
+
+After installing a build that includes the editor, administrators can open **Pixoo Editor** in the Home Assistant sidebar. Select a Pixoo device, add or reorder clock and graphic pages, drag text and rectangles in a 64×64 preview, adjust duration, enabled state, font and RGB colour, and insert an entity state into a text component. Changes remain drafts until **Save**; the editor refuses a stale save if another configuration edit occurred.
+
+Existing pages, advanced components and templates are preserved unless explicitly removed. Advanced page types can be reordered but are edited using the existing integration options/YAML. The preview approximates the device fonts and clock design; exact physical rendering and advanced templates must be checked on the device. The editor runs locally, with no CDN or extra service, and is restricted to Home Assistant administrators.
+
 ## Configuration
 
   
