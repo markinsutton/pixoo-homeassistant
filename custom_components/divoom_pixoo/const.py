@@ -1,3 +1,3 @@
 DOMAIN = "divoom_pixoo"
-VERSION = "1.25.0-beta.1"
+VERSION = "1.25.0-beta.2"
 CURRENT_ENTRY_VERSION = 2
