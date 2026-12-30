@@ -1,11 +1,13 @@
 {
   "domain": "divoom_pixoo",
   "name": "Divoom Pixoo 64",
-  "codeowners": ["@gickowtf"],
+  "codeowners": [
+    "@markinsutton"
+  ],
   "config_flow": true,
-  "documentation": "https://github.com/gickowtf/pixoo-homeassistant/blob/main/README.md",
+  "documentation": "https://github.com/markinsutton/pixoo-homeassistant/blob/main/README.md",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/gickowtf/pixoo-homeassistant/issues",
+  "issue_tracker": "https://github.com/markinsutton/pixoo-homeassistant/issues",
   "requirements": [],
   "version": "1.24.0"
 }

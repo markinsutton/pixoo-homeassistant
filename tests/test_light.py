@@ -1,8 +1,8 @@
 import unittest
+from types import SimpleNamespace
 from unittest.mock import Mock
 
 from homeassistant.components.light import ColorMode
-from homeassistant.config_entries import ConfigEntry
 
 from custom_components.divoom_pixoo import DOMAIN, VERSION
 from custom_components.divoom_pixoo.light import DivoomLight
@@ -11,8 +11,10 @@ from custom_components.divoom_pixoo.light import DivoomLight
 class TestDivoomLight(unittest.TestCase):
 
     def setUp(self):
-        test_config = ConfigEntry(entry_id='', domain='', title='', data='', options='', version=0, minor_version=0,
-                                  source='')
+        # The light only consumes entry_id and title. Avoid coupling this unit
+        # test to Home Assistant's changing ConfigEntry constructor signature.
+        self.entry_id = '0123456789abcdef0123456789abcdef'
+        test_config = SimpleNamespace(entry_id=self.entry_id, title='')
         self.pixoo = Mock()
         self.light = DivoomLight(pixoo=self.pixoo, config_entry=test_config)
 
@@ -54,13 +56,13 @@ class TestDivoomLight(unittest.TestCase):
         self.assertEqual(ColorMode.BRIGHTNESS, self.light.supported_color_modes.pop())
 
     def test_unique_id(self):
-        self.assertTrue(self.light.unique_id.startswith("light_"))
+        self.assertEqual(f"light_{self.entry_id}", self.light.unique_id)
 
     def test_device_info(self):
         device_info = self.light.device_info
         identifiers = device_info["identifiers"].pop()
         self.assertEqual(DOMAIN, identifiers[0])
-        self.assertRegex(identifiers[1], r'^[a-zA-Z0-9]{32}$')
+        self.assertEqual(self.entry_id, identifiers[1])
         self.assertEqual("", device_info["name"])
         self.assertEqual("Divoom", device_info['manufacturer'])
         self.assertEqual("Pixoo", device_info['model'])

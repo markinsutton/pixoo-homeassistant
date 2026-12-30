@@ -1,6 +1,7 @@
 import asyncio
 import base64
 import logging
+import math
 from asyncio import Task
 from datetime import timedelta
 from io import BytesIO
@@ -29,6 +30,43 @@ _LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry, async_add_entities):
+    # Entity services must be registered while the platform setup context is active.
+    platform = entity_platform.async_get_current_platform()
+    # Register the buzz service
+    platform.async_register_entity_service(
+        'play_buzzer',
+        {
+            vol.Optional('buzz_cycle_time_millis'): cv.positive_int,
+            vol.Optional('idle_cycle_time_millis'): cv.positive_int,
+            vol.Optional('total_time'): cv.positive_int
+        },
+        "async_play_buzzer"
+    )
+
+    # Register the page service
+    platform.async_register_entity_service(
+        "show_message",
+        {
+            vol.Required('page_data'): dict,
+            vol.Optional('duration'): cv.positive_int,
+        },
+        "async_show_message"
+    )
+
+    # Register the restart service
+    platform.async_register_entity_service(
+        'restart',
+        {},
+        "restart_device"
+    )
+
+    # # Register the update page service
+    platform.async_register_entity_service(
+        'update_page',
+        {},
+        "update_page"
+    )
+
     async_add_entities([ Pixoo64(config_entry=config_entry, pixoo=hass.data[DOMAIN][config_entry.entry_id]["pixoo"]) ], True)
 
 
@@ -48,42 +86,6 @@ class Pixoo64(Entity):
         self._update_task: None | Task = None
 
     async def async_added_to_hass(self):
-        platform = entity_platform.async_get_current_platform()
-        # Register the buzz service
-        platform.async_register_entity_service(
-            'play_buzzer',
-            {
-                vol.Optional('buzz_cycle_time_millis'): cv.positive_int,
-                vol.Optional('idle_cycle_time_millis'): cv.positive_int,
-                vol.Optional('total_time'): cv.positive_int
-            },
-            "async_play_buzzer"
-        )
-
-        # Register the page service
-        platform.async_register_entity_service(
-            "show_message",
-            {
-                vol.Required('page_data'): dict,
-                vol.Optional('duration'): cv.positive_int,
-            },
-            "async_show_message"
-        )
-
-        # Register the restart service
-        platform.async_register_entity_service(
-            'restart',
-            {},
-            "restart_device"
-        )
-
-        # # Register the update page service
-        platform.async_register_entity_service(
-            'update_page',
-            {},
-            "update_page"
-        )
-
         # Continue with the setup
         if DOMAIN in self.hass.data:
             self.hass.data[DOMAIN].setdefault(self._config_entry.entry_id, {})['sensor'] =  self
@@ -122,7 +124,8 @@ class Pixoo64(Entity):
         self._current_page_index = (self._current_page_index + 1) % len(self._pages)
         while not is_enabled:
             if iteration_count >= len(self._pages):
-                _LOGGER.info("All pages disabled. Not updating.")
+                _LOGGER.info("All pages disabled. Retrying after the scan interval.")
+                await self.async_schedule_next_page(self._scan_interval.total_seconds())
                 break
 
             self.page = self._pages[self._current_page_index]
@@ -136,9 +139,11 @@ class Pixoo64(Entity):
 
             if is_enabled:
                 try:
-                    duration = int(Template(str(self.page.get('duration', self._scan_interval.total_seconds())), self.hass).async_render())
-                except TemplateError as e:
-                    _LOGGER.error("Template render error: %s", e)
+                    duration = float(Template(str(self.page.get('duration', self._scan_interval.total_seconds())), self.hass).async_render())
+                    if not math.isfinite(duration) or duration <= 0:
+                        raise ValueError("Page duration must be a positive finite number")
+                except (TemplateError, TypeError, ValueError) as e:
+                    _LOGGER.warning("Invalid page duration; using scan interval: %s", e)
                     duration = self._scan_interval.total_seconds()
 
                 await self.async_schedule_next_page(duration)
