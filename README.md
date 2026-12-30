@@ -48,11 +48,13 @@ Use only one installation source for the `divoom_pixoo` domain. Do not install b
 - Publish versioned GitHub releases with release notes and rollback guidance; retain upstream attribution and the licence.
 - Keep household-specific configurations, IP addresses, credentials and private sensor data out of this public repository.
 
-## Graphical page editor (development preview for 1.25.0-beta.2)
+## Graphical page editor (beta 3)
 
-After installing a build that includes the editor, administrators can open **Pixoo Editor** in the Home Assistant sidebar. Select a Pixoo device, add or reorder clock and graphic pages, drag text and rectangles in a 64×64 preview, adjust duration, enabled state, font and RGB colour, and insert an entity state into a text component. Changes remain drafts until **Save**; the editor refuses a stale save if another configuration edit occurred.
+After installing the beta and restarting Home Assistant, administrators can open **Pixoo Editor** from the sidebar. Select a configured display, then create, name, duplicate and reorder pages, adjust duration, and edit text, rectangles, local images, progress bars and semicircular gauges. Graphic previews use the device's actual font renderer and live Home Assistant templates; no preview traffic is sent to the physical display. Built-in clocks are illustrative and advanced or external image elements may be omitted from the preview.
 
-Existing pages, advanced components and templates are preserved unless explicitly removed. Advanced page types can be reordered but are edited using the existing integration options/YAML. The preview approximates the device fonts and clock design; exact physical rendering and advanced templates must be checked on the device. The editor runs locally, with no CDN or extra service, and is restricted to Home Assistant administrators.
+Import images locally (converted to embedded PNGs at up to 64 × 64 pixels); set widget values to a number or a Home Assistant template, with minimum/maximum and colours. A pixel grid, text alignment, undo/redo and JSON design import/export support editing. Imported advanced components must already be part of the current saved configuration. Changes remain local until **Save** is pressed. Saving updates only page options and checks for conflicting edits. **Show saved page** sends the selected saved page to the display and returns to normal rotation afterward; save changes first.
+
+Existing integration YAML remains supported. Beta 3 is a development prerelease until both automated checks and live-device testing pass.
 
 ## Configuration
 
