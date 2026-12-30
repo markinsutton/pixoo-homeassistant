@@ -80,3 +80,31 @@ class TestPixooSensorRecovery(IsolatedAsyncioTestCase):
         hass.async_add_executor_job.assert_awaited_once_with(entity._render_page, pages[1])
         self.assertEqual(entity._current_page_index, 1)
         entity.schedule_update_ha_state.assert_called_once()
+
+    async def test_fractional_and_invalid_durations(self):
+        for configured, expected in (
+            ("12.5", 12.5), ("30.0", 30), ("bad", 30),
+            ("0", 30), ("-1", 30), ("nan", 30), ("inf", 30),
+        ):
+            with self.subTest(duration=configured):
+                hass = SimpleNamespace(
+                    data={sensor.DOMAIN: {"test": {"available": True}}},
+                    async_add_executor_job=AsyncMock(),
+                )
+                page = {"page_type": "clock", "id": 1, "duration": configured}
+                entity = SimpleNamespace(
+                    hass=hass, _config_entry=SimpleNamespace(entry_id="test"),
+                    _pages=[page], _pixoo=SimpleNamespace(address="test"),
+                    _scan_interval=timedelta(seconds=30), _current_page_index=-1,
+                    async_schedule_next_page=AsyncMock(),
+                    schedule_update_ha_state=Mock(), _render_page=Mock(),
+                )
+
+                def fake_template(value, hass):
+                    return SimpleNamespace(async_render=lambda: value)
+
+                with patch.object(sensor, "Template", side_effect=fake_template):
+                    await sensor.Pixoo64._async_next_page(entity)
+
+                entity.async_schedule_next_page.assert_awaited_once_with(expected)
+                hass.async_add_executor_job.assert_awaited_once_with(entity._render_page, page)
