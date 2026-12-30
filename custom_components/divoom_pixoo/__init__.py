@@ -5,11 +5,23 @@ from homeassistant.core import HomeAssistant
 import logging
 
 from homeassistant.exceptions import ConfigEntryNotReady
+from homeassistant.helpers import config_validation as cv
 
 from .const import CURRENT_ENTRY_VERSION, DOMAIN, VERSION
 from .pixoo64 import Pixoo, FontManager
 
 _LOGGER = logging.getLogger(__name__)
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Register the graphical editor without making display setup depend on it."""
+    try:
+        from .editor import async_setup_editor
+        await async_setup_editor(hass)
+    except Exception:
+        _LOGGER.exception("Unable to register Pixoo Editor; display integration remains available")
+    return True
 
 
 def setup_font_manager(hass: HomeAssistant) -> FontManager:
