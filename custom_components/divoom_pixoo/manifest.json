@@ -5,14 +5,14 @@
     "@markinsutton"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/markinsutton/pixoo-homeassistant/blob/main/README.md",
-  "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/markinsutton/pixoo-homeassistant/issues",
-  "requirements": [],
-  "version": "1.25.0-beta.2",
   "dependencies": [
     "http",
     "panel_custom",
     "websocket_api"
-  ]
+  ],
+  "documentation": "https://github.com/markinsutton/pixoo-homeassistant/blob/main/README.md",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/markinsutton/pixoo-homeassistant/issues",
+  "requirements": [],
+  "version": "1.25.0-beta.2"
 }
