@@ -2,14 +2,14 @@
 
   
 
-# Divoom Pixoo 64 Home Assistant Integration
+# Pixoo 64 Enhanced — Home Assistant Integration
 
   
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/custom-components/hacs)
+![HACS optional custom repository](https://img.shields.io/badge/HACS-Optional%20custom%20repository-orange)
 [![Donate](https://img.shields.io/badge/donate-Coffee-yellow.svg)](https://www.buymeacoffee.com/gickowtf)
 ![python badge](https://img.shields.io/badge/Made%20with-Python-orange)
-![last commit](https://img.shields.io/github/last-commit/gickowtf/pixoo-homeassistant?color=red)
+![last commit](https://img.shields.io/github/last-commit/markinsutton/pixoo-homeassistant?color=red)
 
   
   
@@ -18,24 +18,35 @@ Custom component for easy use of a Pixoo64 within Home Assistant. With this inte
 
   
 
-## Installation
+## Independent development & installation
 
-Divoom Pixoo 64 Home Assistant Integration can be installed via HACS, or by manually copying the divoom_pixoo directory to Home Assistant's config/custom_components/ directory.
+**Pixoo 64 Enhanced** is independently maintained at [markinsutton/pixoo-homeassistant](https://github.com/markinsutton/pixoo-homeassistant), forked from [gickowtf/pixoo-homeassistant](https://github.com/gickowtf/pixoo-homeassistant). The original project and its contributors are credited under the existing MIT licence.
 
-1. Install this integration with HACS or copy the contents of this repository's `custom_components/divoom_pixoo` directory into your `custom_components/divoom_pixoo` directory.
+This fork will not be submitted to the HACS default repository list or a marketplace. GitHub is the source of development, releases, and issue tracking. HACS support is optional; the HACS workflow is an installation compatibility check, not a request for listing or publication.
 
-    [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gickowtf&repository=pixoo-homeassistant&category=integration)
+**Release status:** development and validation are in progress. A passing CI run alone is not a guarantee of physical-device or current Home Assistant compatibility. Do not install a development branch on a production system just because CI is green.
 
-2. Restart Home Assistant.
+### Manual installation (no HACS required)
 
-3. Go to Settings / Integrations and add integration "Divoom Pixoo 64".
+1. Back up Home Assistant, including the existing `custom_components/divoom_pixoo` directory and configuration.
+2. Download a tested release from [this fork's GitHub releases](https://github.com/markinsutton/pixoo-homeassistant/releases). Copy the entire `custom_components/divoom_pixoo` directory into the Home Assistant configuration directory, replacing the previous component files rather than mixing versions.
+3. If the original integration was installed using HACS, stop it from managing or overwriting those same files before installing manually. Do not remove your Home Assistant integration entry or entities just to switch code sources.
+4. Restart Home Assistant after backing up and validating the configuration. Existing configured devices should remain in place because the integration domain is unchanged; verify their entities and automations afterwards.
+5. For a new installation, add **Divoom Pixoo 64** in Settings → Devices & services and select a discovered device or enter its IP manually.
 
-    [![Add Integration to your Home Assistant
-instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=divoom_pixoo)
+### Optional HACS installation
 
-4. Please select a discovered Pixoo 64 device from the list or select 'Manual IP' to manually enter the device's IP yourself.
+Once a tested fork release is published, add `https://github.com/markinsutton/pixoo-homeassistant` as an **Integration** custom repository in HACS. A marketplace listing is not required.
 
-  
+Use only one installation source for the `divoom_pixoo` domain. Do not install both upstream and the fork side by side or allow upstream HACS updates to overwrite our files. Back up first and preserve the existing integration configuration.
+
+### Development and release policy
+
+- Work in a branch and open a pull request; keep `main` available as the reviewed baseline.
+- Run Python regression tests and Hassfest; retain HACS validation to support optional custom-repository installation.
+- Verify compatibility with the target Home Assistant version and physical Pixoo before a production deployment.
+- Publish versioned GitHub releases with release notes and rollback guidance; retain upstream attribution and the licence.
+- Keep household-specific configurations, IP addresses, credentials and private sensor data out of this public repository.
 
 ## Configuration
 
