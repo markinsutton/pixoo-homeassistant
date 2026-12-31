@@ -35,6 +35,22 @@ Bring your Home Assistant data to life on the Divoom Pixoo 64 pixel display. Cre
 
 Design and manage your display from Home Assistant without needing to write every layout in YAML.
 
+![Pixoo graphical editor showing a clock page selected, a 64 × 64 display preview and page settings](images/pixoo-editor-clock.webp)
+
+*Screenshot of an earlier Pixoo Editor build in Home Assistant. The selected clock page illustrates the editor's layout; newer beta versions have additional controls.*
+
+The graphical editor is a visual workspace for creating and managing the pages that rotate on your Divoom Pixoo 64:
+
+| Area | Purpose |
+| --- | --- |
+| Device selector (top) | Choose the configured Pixoo 64 display to edit. |
+| Pages (left) | Select, add, remove or reorder clock and graphic pages in the rotation. |
+| Display preview (centre) | Preview the 64 × 64 pixel canvas and position elements on graphic pages. The built-in clock preview is illustrative, not an exact reproduction of the device's clock face. |
+| Page settings (right) | Enable a page, set how long it appears, and select the clock ID for clock pages. |
+| Elements (right) | Select a graphic page to create and configure visual elements such as text and rectangles. |
+| Save | Apply your draft changes to the configured display's page list. |
+
+
 - Open the editor from **Settings → Devices & services → Divoom Pixoo 64**, or visit `/pixoo-editor` directly while signed in as an administrator.
 - Select a configured Pixoo display, create and name pages, duplicate pages, reorder them and configure display durations.
 - Position text, rectangles, locally imported images, progress bars and semicircular gauges on a 64 × 64 pixel canvas.
