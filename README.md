@@ -12,7 +12,7 @@ Bring your Home Assistant data to life on the Divoom Pixoo 64 pixel display. Cre
 > [!IMPORTANT]
 > **Development has moved to [markinsutton/pixoo64-homeassistant](https://github.com/markinsutton/pixoo64-homeassistant).**
 >
-> This repository is the original fork and contains the older **1.25.0-beta.2** implementation. The independent repository contains the newer **1.25.0-beta.4** implementation on its main branch. Use the independent repository for new installations, updates, documentation and issues. The features marked Beta 3 or Beta 4 below are not available in this older fork.
+> This repository is the original fork and contains the older **1.25.0-beta.2** implementation. The independent repository contains the newer **1.25.0-beta.5** implementation on its main branch. Use the independent repository for new installations, updates, documentation and issues. The features marked Beta 3, Beta 4 or Beta 5 below are not available in this older fork.
 
 **[View the current integration and complete documentation](https://github.com/markinsutton/pixoo64-homeassistant#readme)** · **[Releases](https://github.com/markinsutton/pixoo64-homeassistant/releases)** · **[Report an issue](https://github.com/markinsutton/pixoo64-homeassistant/issues)**
 
@@ -31,13 +31,13 @@ Bring your Home Assistant data to life on the Divoom Pixoo 64 pixel display. Cre
 
 ## What's new in the independent integration
 
-### Graphical page editor (Beta 3 and Beta 4)
+### Graphical page editor (Beta 3–5)
 
 Design and manage your display from Home Assistant without needing to write every layout in YAML.
 
 ![Pixoo graphical editor showing a clock page selected, a 64 × 64 display preview and page settings](images/pixoo-editor-clock.webp)
 
-*Screenshot of an earlier Pixoo Editor build in Home Assistant. The selected clock page illustrates the editor's layout; newer beta versions have additional controls.*
+*Screenshot of an earlier Pixoo Editor build in Home Assistant. The selected clock page illustrates the editor's basic layout; Beta 5 has additional canvas and layout controls.*
 
 The graphical editor is a visual workspace for creating and managing the pages that rotate on your Divoom Pixoo 64:
 
@@ -71,7 +71,21 @@ The editor is now opened through the integration settings rather than adding an 
 | Gauge and progress-bar controls | Select entities for widget values and configure ranges and colours. |
 | Element duplication | Copy an existing design element without recreating it manually. |
 
-New solar pages start disabled. Configure all required readings before enabling them. Built-in clocks are illustrative in the editor; the solar layout and some advanced or external-image elements are not yet rendered in its preview. Existing advanced components and templates are preserved unless explicitly changed or removed.
+New solar pages start disabled. Configure all required readings before enabling them. Built-in clocks are illustrative in the editor; some advanced or external-image elements may be omitted from the preview. Beta 5 now includes a solar preview. Existing advanced components and templates are preserved unless explicitly changed or removed.
+
+### Beta 5 improvements
+
+| Improvement | What it adds |
+| --- | --- |
+| Solar preview | Render the solar/PV layout locally using the same layout as the physical display, with refreshes while the editor is visible and on demand. |
+| Clean preview | View the design without editing overlays. |
+| Snap-to-grid | Drag elements with pixel-grid snapping. |
+| Keyboard positioning | Move a selected element with the arrow keys; hold Shift to move eight pixels. |
+| Canvas alignment | Align selected elements against the canvas; text uses its rendering anchor, but height and selection bounds are estimated. |
+| Starter layouts | Add ready-made time/date, energy or room-status graphic pages. |
+| Single-page import/export | Save or reuse individual graphic designs as JSON, as well as whole designs. |
+
+Starter layouts are added as disabled drafts without replacing existing pages. Configure the sample values and entities before enabling them. Previews do not send updates to the physical device. The existing YAML editing workflow remains available.
 
 ## Installation and migration
 
@@ -101,6 +115,13 @@ Use the **independent repository**, not this older fork:
 8. Select the discovered display or manually enter its IP address.
 
 This is an optional HACS custom repository, not an integration in the default HACS catalogue.
+
+### Updating an existing installation
+
+1. Check the [independent repository's releases](https://github.com/markinsutton/pixoo64-homeassistant/releases) for the desired version.
+2. If using HACS, check that the independent repository is the installation source and that the desired prerelease is selectable.
+3. Back up Home Assistant before updating. Restart after installing the update and confirm the version shown by the integration.
+4. If HACS continues to show an old version, check the selected release and installation source before considering a reinstall. Avoid deleting the configured device unnecessarily, to preserve its pages and entities.
 
 ### Moving from this older fork
 
@@ -155,7 +176,7 @@ For the complete guide, including page types, YAML examples, Home Assistant acti
 | Topic | Link |
 | --- | --- |
 | Latest installation and setup instructions | [Current documentation](https://github.com/markinsutton/pixoo64-homeassistant#readme) |
-| Graphical editor | [Beta 4 editor guide](https://github.com/markinsutton/pixoo64-homeassistant#graphical-page-editor-beta-4) |
+| Graphical editor | [Beta 5 editor guide](https://github.com/markinsutton/pixoo64-homeassistant#graphical-page-editor-beta-5) |
 | Clock IDs | [Clock reference](https://github.com/markinsutton/pixoo64-homeassistant/blob/main/READMES/CLOCKS.md) |
 | Pixel fonts and custom BDF fonts | [Font guide](https://github.com/markinsutton/pixoo64-homeassistant/blob/main/READMES/fonts.md) |
 | Full legacy Beta 2 documentation | [Previous README](https://github.com/markinsutton/pixoo-homeassistant/blob/ed92b3fb900ba959d703b33261230f71d3693435/README.md) |
@@ -164,7 +185,7 @@ For the complete guide, including page types, YAML examples, Home Assistant acti
 
 All new development takes place in the [independent Pixoo 64 Enhanced repository](https://github.com/markinsutton/pixoo64-homeassistant).
 
-**Release status:** Beta 4 is a development prerelease. Basic installation, page rotation and light control have been reported working on a physical Pixoo 64 with an earlier integration build. This does not establish that every Beta 4 feature has been tested on physical hardware. Automated validation is not a substitute for device testing.
+**Release status:** 1.25.0-beta.5 is a development prerelease. The maintainer has reported a successful installation and operation of Beta 5 on a physical Pixoo 64. Earlier builds were also tested for page rotation and light control. This does not establish that every new editor feature has been independently verified on hardware. Automated validation is not a substitute for device testing.
 
 Please use the [active issue tracker](https://github.com/markinsutton/pixoo64-homeassistant/issues) for feature requests or bug reports. Include the Home Assistant version, integration version, a description of the problem and relevant log entries with personal data, IP addresses and credentials removed.
 
